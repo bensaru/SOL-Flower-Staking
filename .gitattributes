@@ -1,0 +1,23 @@
+# GitHub Linguist (https://github.com/github-linguist/linguist)
+# Goal: language bar reflects the on-chain program (Rust). No runtime/behavior change.
+#
+# - linguist-generated: lockfiles + Anchor IDL (build output)
+# - linguist-vendored + linguist-detectable=false: TS tooling + JS/TS config
+
+**/package-lock.json linguist-generated
+**/yarn.lock linguist-generated
+**/Cargo.lock linguist-generated
+
+# IDL produced by `anchor build` from the Rust program
+staking/cli/staking.json linguist-generated
+
+# Node / TypeScript project metadata (not the Solana program)
+staking/package.json linguist-vendored linguist-detectable=false
+staking/tsconfig.json linguist-vendored linguist-detectable=false
+
+# All TypeScript: CLI, tests, migrations (Anchor scripts)
+staking/**/*.ts linguist-vendored linguist-detectable=false
+
+staking/cli/** linguist-vendored
+staking/tests/** linguist-vendored
+staking/migrations/** linguist-vendored
